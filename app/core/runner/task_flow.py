@@ -103,6 +103,18 @@ _RUNNABLE_POST_ACTION_KEYS = (
 )
 
 
+def _format_runtime(seconds: float) -> str:
+    """把秒数格式化为 1小时2分3秒 / 2分3秒 / 3秒。"""
+    total = int(round(max(0.0, float(seconds))))
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours}小时{minutes}分{secs}秒"
+    if minutes:
+        return f"{minutes}分{secs}秒"
+    return f"{secs}秒"
+
+
 class TaskFlowExecutionError(RuntimeError):
     """任务流失败。user_notified 为真表示用户日志里已经有这条原因。"""
 
@@ -1663,6 +1675,13 @@ class TaskFlowRunner(QObject):
                 and not is_single_task_mode
             ):
                 try:
+                    log_text = self._get_collected_logs()
+                    if flow_runtime_seconds is not None:
+                        # 在通知正文开头附上本次任务流运行时长
+                        log_text = (
+                            f"运行时长：{_format_runtime(flow_runtime_seconds)}\n"
+                            + log_text
+                        )
                     send_notice(
                         NoticeTiming.WHEN_POST_TASK,
                         self.tr(
@@ -1670,7 +1689,7 @@ class TaskFlowRunner(QObject):
                             if telemetry_event == "run_failed"
                             else "Task Flow Completed"
                         ),
-                        self._get_collected_logs(),
+                        log_text,
                         image_bytes=summary_image_bytes,
                     )
                 except Exception:
