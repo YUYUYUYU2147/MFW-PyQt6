@@ -1277,7 +1277,7 @@ class Update(BaseUpdate):
             logger.info("当前版本(UI): %s", __version__)
             logger.info("资源ID(UI): %s", "MFW-PyQt6")
             logger.info(
-                "GitHub URL(UI): %s", "https://github.com/overflow65537/MFW-PyQt6"
+                "GitHub URL(UI): %s", "https://github.com/YUYUYUYU2147/MFW-PyQt6"
             )
         else:
             # 资源/bundle 更新：使用 interface 中的配置
@@ -2269,7 +2269,8 @@ class Update(BaseUpdate):
 
         mirror_id = "MFW-PyQt6"
         fixed_version = __version__
-        url = "https://github.com/overflow65537/MFW-PyQt6"
+        # UI 自更新源：使用本项目自己的仓库（而不是上游 overflow65537/MFW-PyQt6）
+        url = "https://github.com/YUYUYUYU2147/MFW-PyQt6"
         ui_name = "MFW-PyQt6"
         self.release_note = ""
 
@@ -2293,8 +2294,9 @@ class Update(BaseUpdate):
             force_github_flag,
         )
 
-        # 尝试 Mirror 源（强制下载模式跳过）
-        if not self.force_full_download:
+        # 尝试 Mirror 源（强制下载模式跳过）；UI 自更新不走 MirrorChyan
+        # （MirrorChyan 的 MFW-PyQt6 对应上游发布，会把定制版覆盖成上游版）
+        if False:
             logger.info("  [检查更新] 尝试 MirrorChyan 源...")
             mirror_result = self.mirror_check(
                 res_id=mirror_id,
