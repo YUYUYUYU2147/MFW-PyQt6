@@ -696,7 +696,7 @@ class SettingInterface(QWidget):
         """
         打开当前头部信息对应的 GitHub 地址。
         """
-        github_url = self._github_url or "https://github.com/overflow65537/MFW-PyQt6"
+        github_url = self._github_url or "https://github.com/YUYUYUYU2147/MFW-PyQt6"
         QDesktopServices.openUrl(QUrl(github_url))
 
     def _apply_header_icon(self, icon_path: Optional[str] = None) -> None:
@@ -1939,7 +1939,7 @@ class SettingInterface(QWidget):
                     license_value = f.read()
                 break
 
-        github = "https://github.com/overflow65537/MFW-PyQt6"
+        github = "https://github.com/YUYUYUYU2147/MFW-PyQt6"
         description = self.tr(
             "MFW-ChainFlow Assistant provides a visual orchestrator for MaaFramework "
             "users, covering configuration management, scheduling, notifications and "
@@ -1947,8 +1947,8 @@ class SettingInterface(QWidget):
         )
         # 使用 html 格式化的联系方式，方便点击跳转
         contact = (
-            "[GitHub](https://github.com/overflow65537/MFW-PyQt6)  ·  "
-            "[Issues](https://github.com/overflow65537/MFW-PyQt6/issues)"
+            "[GitHub](https://github.com/YUYUYUYU2147/MFW-PyQt6)  ·  "
+            "[Issues](https://github.com/YUYUYUYU2147/MFW-PyQt6/issues)"
         )
 
         self.resource_name_label.setText(name)
